@@ -5,12 +5,125 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Homestay Sukiran</title>
   <link rel="stylesheet" href="styles.css" />
+  
+  <style>
+    /* ==========================================
+       ✨ TAMBAHAN ANIMASI & EFEK INTERAKTIF 
+       ========================================== */
+    
+    /* 🌐 Efek Scroll Halus Antar Section */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 🎬 Definisi Animasi Utama (Keyframes) */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 🚀 Efek saat Halaman Pertama Kali Dimuat */
+    header {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .hero .bg {
+      animation: fadeIn 1.2s ease-in-out forwards;
+    }
+
+    .hero .content {
+      animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    /* 👆 Efek Interaktif pada Tombol (Button Hover) */
+    .btn {
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                  box-shadow 0.3s ease, 
+                  filter 0.3s ease !important;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      filter: brightness(1.1);
+    }
+
+    .btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* 🏡 Efek Hover Interaktif pada Kartu (Kamar & Fasilitas) */
+    .card, article.card {
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                  box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .card:hover, article.card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 📸 Efek Smooth Zoom pada Gambar di Dalam Kartu */
+    .aspect-4x3 {
+      overflow: hidden;
+    }
+
+    .aspect-4x3 img {
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .card:hover .aspect-4x3 img, article.card:hover .aspect-4x3 img {
+      transform: scale(1.06);
+    }
+
+    /* 💬 Efek Efek Angkat pada Kartu Testimoni */
+    .t-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .t-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      background-color: #ffffff;
+    }
+
+    /* 🗺️ Efek Garis Bawah Dinamis pada Menu Navigasi */
+    .menu a {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .menu a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: currentColor;
+      transition: width 0.3s ease;
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
   <header>
     <div class="container">
       <nav>
-        <!-- Ganti teks brand dengan logo -->
         <a href="index.html" class="brand">
           <img src="logo.jpg" alt="Homestay Sukiran" style="height:70px;width:auto;">
         </a>
@@ -47,7 +160,6 @@
     </div>
   </main>
 
-  <!-- Section Tentang -->
   <section id="tentang">
     <div class="container about">
       <div>
@@ -74,7 +186,6 @@ Fasilitas utama yang tersedia:</p>
     </div>
   </section>
 
-  <!-- Section Kamar -->
   <section id="kamar" class="band">
     <div class="container section-pad">
       <h2>Kamar</h2>
@@ -108,7 +219,6 @@ Fasilitas utama yang tersedia:</p>
     </div>
   </section>
 
-  <!-- Section Fasilitas -->
   <section id="fasilitas">
     <div class="container">
       <h2>Fasilitas Umum</h2>
@@ -125,7 +235,6 @@ Fasilitas utama yang tersedia:</p>
     </div>
   </section>
 
-  <!-- Section Testimoni -->
   <section id="testimoni" class="band">
     <div class="container section-pad">
       <h2>Kesan Tamu</h2>
@@ -139,10 +248,9 @@ Fasilitas utama yang tersedia:</p>
     </div>
   </section>
 
-  <!-- Section Kontak -->
   <section id="kontak">
     <div class="container">
-      <h2>Kontak & Lokasi</h2>
+      <h2>Contact & Lokasi</h2>
       <p class="muted">Alamat: Nglanggeran Wetan, Nglanggeran, Patuk, Gunungkidul Regency, Special Region of Yogyakarta 55862</p>
       <p class="mt-8">WhatsApp: <a href="https://wa.me/6281802748854?text=Hallo%20Saya%20mau%20pesan%20Kamar%20Homestay%20Sukiran%20Untuk%20[isi%20berapa%20orang]" class="brand-link">+62-81802748854</a></p>
       <p>Email: homestaysukiran.id@gmail.com</p>
